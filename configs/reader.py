@@ -126,6 +126,9 @@ def read_nav_config(config_file, defaults_file=False):
                 key, var = line.rsplit('=', maxsplit=1)
             if  'seanav' in key:
                 var = var.replace('>=', '')
+            if 'serialnumber' in key:
+                print('serial')
+                key = '[Battery] ' + key
             sea_msn[key] = var
     return sea_msn
 
@@ -313,6 +316,13 @@ class ConfigReader:
           ]:
             self.alseamar_config[extra_key] = ''
 
+        # Add values for VOTO data in config files
+        for extra_key in [
+            '[Battery] serialnumber',
+            '[Battery] serialnumber1',
+            '[Battery] serialnumber2',
+          ]:
+            self.alseamar_config[extra_key] = ''
         check_config_alseamar_defaults(self.config_dict, self.alseamar_config)
 
     def check_mission_id(self):
