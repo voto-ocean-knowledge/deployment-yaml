@@ -4,7 +4,9 @@ metadata:
     mission duration. This glider was aquipped with two optical sensors (see metadata
     for more info. During the mission, tests with the optical sensors were performed
     so there may be gaps in the dataset
+  network: OceanGliders > BOON > Baltic Sea > SAMBA
   project: SAMBA
+  site: SAMBA_02
 platform_devices:
   altimeter:
     sensor_serial_number: '52'
