@@ -24,7 +24,9 @@ sensor_model_conversion = {
     'Wetlabs FLBBPC': 'WET Labs {Sea-Bird WETLabs} ECO Puck Triplet FLBBPC scattering fluorescence sensor',
     'Wetlabs FLBBPE': 'WET Labs {Sea-Bird WETLabs} ECO Puck Triplet FLBBPC scattering fluorescence sensor',
     'Wetlabs FLBBCD': 'WET Labs {Sea-Bird WETLabs} ECO Puck Triplet FLBBCD-SLC scattering fluorescence sensor',
-    'hello': 'WET Labs {Sea-Bird WETLabs} SeaOWL UV-A Sea Oil-in-Water Locator',
+    'SeaOWL UV-A': 'WET Labs {Sea-Bird WETLabs} SeaOWL UV-A Sea Oil-in-Water Locator',
+    'Seabird SBE43F': 'Sea-Bird SBE 43F Dissolved Oxygen Sensor',
+    'TriOS NANOFLU': 'TriOS nanoFlu fluorometer series',
 }
 
 
@@ -171,6 +173,25 @@ sensor_variables = {
         'BBP700': 'TRIDENTE_BACKSCATTER',
         'FDOM': 'TRIDENTE_FDOM',
     },
+    'Rockland Scientific MR1000G-RDL': {
+        'EPSIFY01': 'MR1000G-RDL_LOG10_EPS1',
+        'EPSIFY02': 'MR1000G-RDL_LOG10_EPS2',
+    },
+    'Franatech METS': {
+        'METHANE': 'METS_METHANE_SCALED',
+    },
+    'SeaOWL UV-A':{
+        'PHYCOCYANIN': 'NANOFLU_CONCENTRATION',
+    },
+    'Seabird SBE43F': {
+        'DOXY': 'AROD_FT_DO',
+        'TEMPDOXY': 'AROD_FT_TEMP',
+    },
+    'TriOS NANOFLU': {
+        'PHYCOCYANIN': 'NANOFLU_CONCENTRATION'
+    }
+
+
 
 }
 
@@ -221,6 +242,16 @@ def add_variables(devices, og1_devices, original_vars):
             keep_vars.append(var_name)
     variables['keep_variables'] = keep_vars
     return variables
+
+
+
+def contributors_from_date(date):
+    contributor_dict = {
+        'contributor_name': 'Callum Rollo, Louise Biddle,, , , , , ',
+        'contributor_email': 'callum.rollo@voiceoftheocean.org, louise.biddle@voiceoftheocean.org,, , , , , ',
+        'contributor_role': 'Data scientist, PI, Operator, Operator, Operator, Operator, Operator, Operator,'
+    }
+    return contributor_dict
 
 def convert_to_og1(yaml_path):
     yaml_out_dir = Path('og1')
@@ -303,10 +334,6 @@ def convert_all_yaml():
     yaml_files.sort()
     for yml in yaml_files:
         if "OG" in str(yml):
-            continue
-        if "SEA070" in str(yml):
-            _log.warning("Skip, we'll come back to this")
-            # todo deal with all the extra sensors on this one
             continue
         if "SEA069_M15" in str(yml):
             _log.warning("Skip, we'll come back to this")
