@@ -1,0 +1,474 @@
+glider_devices:
+  SENSOR_CURRENT_PROFILERS_103364:
+    long_name: Nortek Glider1000 AD2CP Acoustic Doppler Current Profiler
+    sensor_calibration_date: '2022-05-01'
+    sensor_maker: Nortek
+    sensor_maker_vocabulary: http://vocab.nerc.ac.uk/collection/L35/current/MAN0068/
+    sensor_model: Nortek Glider1000 AD2CP Acoustic Doppler Current Profiler
+    sensor_model_vocabulary: http://vocab.nerc.ac.uk/collection/L22/current/TOOL1774/
+    sensor_serial_number: '103364'
+    sensor_type: current profilers
+    sensor_type_vocabulary: http://vocab.nerc.ac.uk/collection/L05/current/115/
+  SENSOR_DISSOLVED_GAS_SENSORS_2117:
+    long_name: Franatech METS Methane Sensor
+    sensor_calibration_date: '2022-07-01'
+    sensor_maker: Franatech
+    sensor_maker_vocabulary: http://vocab.nerc.ac.uk/collection/L35/current/MAN0303/
+    sensor_model: Franatech METS Methane Sensor
+    sensor_model_vocabulary: http://vocab.nerc.ac.uk/collection/L22/current/TOOL1244/
+    sensor_serial_number: '2117'
+    sensor_type: dissolved gas sensors
+    sensor_type_vocabulary: http://vocab.nerc.ac.uk/collection/L05/current/351/
+  SENSOR_DISSOLVED_GAS_SENSORS_DO3489:
+    long_name: Sea-Bird SBE 43F Dissolved Oxygen Sensor
+    sensor_calibration_date: '2022-05-01'
+    sensor_maker: Sea-Bird Scientific
+    sensor_maker_vocabulary: http://vocab.nerc.ac.uk/collection/L35/current/MAN0013/
+    sensor_model: Sea-Bird Slocum Glider Payload {GPCTD} CTD
+    sensor_model_vocabulary: http://vocab.nerc.ac.uk/collection/L22/current/TOOL0037/
+    sensor_serial_number: DO3489
+    sensor_type: dissolved gas sensors
+    sensor_type_vocabulary: http://vocab.nerc.ac.uk/collection/L05/current/351/
+  SENSOR_FLUOROMETERS_0165:
+    calibration_parameters: '{}'
+    long_name: WET Labs {Sea-Bird WETLabs} SeaOWL UV-A Sea Oil-in-Water Locator
+    sensor_calibration_date: '2022-06-01'
+    sensor_maker: Sea-Bird Scientific
+    sensor_maker_vocabulary: http://vocab.nerc.ac.uk/collection/L35/current/MAN0013/
+    sensor_model: WET Labs {Sea-Bird WETLabs} SeaOWL UV-A Sea Oil-in-Water Locator
+    sensor_model_vocabulary: http://vocab.nerc.ac.uk/collection/L22/current/TOOL1766/
+    sensor_serial_number: '0165'
+    sensor_type: fluorometers
+    sensor_type_vocabulary: http://vocab.nerc.ac.uk/collection/L05/current/113/
+  SENSOR_SALINITY_SENSOR_CTD0271:
+    long_name: Sea-Bird Slocum Glider Payload {GPCTD} CTD
+    sensor_calibration_date: '2022-05-01'
+    sensor_maker: Sea-Bird Scientific
+    sensor_maker_vocabulary: http://vocab.nerc.ac.uk/collection/L35/current/MAN0013/
+    sensor_model: Sea-Bird Slocum Glider Payload {GPCTD} CTD
+    sensor_model_vocabulary: http://vocab.nerc.ac.uk/collection/L22/current/TOOL1492/
+    sensor_serial_number: CTD0271
+    sensor_type: salinity sensor
+    sensor_type_vocabulary: http://vocab.nerc.ac.uk/collection/L05/current/350/
+metadata:
+  Conventions: CF-1.10, OG-1.0, Unidata Dataset Discovery v1.0
+  acknowledgement: This study used data collected and made freely available by Voice
+    of the Ocean Foundation (https://voiceoftheocean.org) accessed from https://erddap.observations.voiceoftheocean.org/erddap/index.html
+  agency: Voice of the Ocean
+  agency_role: contact point
+  agency_role_vocabulary: http://vocab.nerc.ac.uk/collection/C86/current/
+  comment: Max diving depth set to 60m to avoid sampling in anoxic waters as it damages
+    the methane sensor. Zt/zs set to 4m for the entire mission duration and altitude
+    set to 5m but the glider was flying well above the seabed due to the shallow max
+    diving depth (zb). Issues with the CTD (GPCTD) so data quality is unreliable
+  contributing_institutions: Voice of the Ocean Foundation
+  contributing_institutions_role: Operator
+  contributing_institutions_role_vocabulary: http://vocab.nerc.ac.uk/collection/W08/current/
+  contributor_email: 'callum.rollo@voiceoftheocean.org, louise.biddle@voiceoftheocean.org,,
+    , , , , '
+  contributor_name: 'Callum Rollo, Louise Biddle,, , , , , '
+  contributor_role: Data scientist, PI, Operator, Operator, Operator, Operator, Operator,
+    Operator,
+  contributor_role_vocabulary: http://vocab.nerc.ac.uk/collection/W08/
+  creator_email: callum.rollo@voiceoftheocean.org
+  creator_name: Callum Rollo
+  creator_url: https://observations.voiceoftheocean.org
+  deployment_id: 15
+  featureType: trajectory
+  glider_name: Scratch
+  keywords: AUVS, Autonomous Underwater Vehicles, Oceans, Ocean Pressure, Water Pressure,
+    Ocean Temperature, Water Temperature, Salinity/Density, Conductivity, Density,
+    Salinity
+  keywords_vocabulary: GCMD Science Keywords
+  license: Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    This study used data collected and made freely available by Voice of the Ocean
+    Foundation (https://voiceoftheocean.org) accessed from https://erddap.observations.voiceoftheocean.org/erddap/index.html
+  metadata_link: http://cfconventions.org/cf-conventions/v1.6.0/cf-conventions.html
+  naming_authority: Voice of the Ocean Foundation
+  platform: sub-surface gliders
+  platform_model: Alseamar SeaExplorer X2 glider
+  platform_model_vocabulary: http://vocab.nerc.ac.uk/collection/B76/current/B7600035/
+  platform_serial_number: SEA070
+  platform_vocabulary: http://vocab.nerc.ac.uk/collection/L06/current/27/
+  processing_level: Data provided as is with no expressed or implied assurance of
+    quality assurance or quality control. L0
+  project: NS_Bornholm
+  publisher_email: callum.rollo@voiceoftheocean.org
+  publisher_name: Callum Rollo
+  publisher_url: https://voiceoftheocean.org
+  references: created with pyglider https://github.com/c-proof/pyglider
+  rtqc_method: IOOS QC QARTOD https://github.com/ioos/ioos_qc
+  rtqc_method_doi: None
+  source: Observational data from a profiling glider.
+  standard_name_vocabulary: CF Standard Name Table v92
+  title: OceanGliders datafile from VOTO SeaExplorer
+  transmission_system: IRIDIUM
+  wmo_id: 8901002
+netcdf_variables:
+  AD2CP_HEADING:
+    comment: measured by AD2CP
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Orientation (horizontal relative to magnetic north) of measurement
+      platform {heading}
+    sensor: SENSOR_CURRENT_PROFILERS_103364
+    source: AD2CP_HEADING
+    standard_name: platform_orientation
+    units: Degrees
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/HEADING/
+  AD2CP_PITCH:
+    comment: measured by AD2CP
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Orientation (pitch) of measurement platform by inclinometer
+    sensor: SENSOR_CURRENT_PROFILERS_103364
+    source: AD2CP_PITCH
+    standard_name: platform_pitch_fore_up
+    units: Degrees
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/PITCH/
+  AD2CP_ROLL:
+    comment: measured by AD2CP
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Orientation (roll angle) of measurement platform by inclinometer
+    sensor: SENSOR_CURRENT_PROFILERS_103364
+    source: AD2CP_ROLL
+    standard_name: platform_roll_starboard_down
+    units: Degrees
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/ROLL/
+  CNDC:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Electrical conductivity of the water body by CTD
+    observation_type: measured
+    sensor: SENSOR_SALINITY_SENSOR_CTD0271
+    source: GPCTD_CONDUCTIVITY
+    standard_name: sea_water_electrical_conductivity
+    units: mS cm-1
+    valid_max: 85.0
+    valid_min: 0.0
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/CNDC/
+  DEAD_RECKONING:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Dead reckoning. 1 when platform lon and lat are derived from dead reckoning.
+    observation_type: measured
+    sensor: SeaExplorer
+    source: DeadReckoning
+    units: '1'
+    valid_max: 0
+    valid_min: 1
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/DEAD_RECKON/
+  DIVE_NUMBER:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Sequential number representing a complete descent-ascent cycle of the
+      glider
+    sensor: SeaExplorer
+    source: fnum
+    units: '1'
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/DIVE_NUMBER/
+  DOXY:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Dissolved oxygen
+    observation_type: calculated
+    sensor: SENSOR_DISSOLVED_GAS_SENSORS_DO3489
+    source: AROD_FT_DO
+    standard_name: mole_concentration_of_dissolved_molecular_oxygen_in_sea_water
+    units: mmol m-3
+    valid_max: 425.0
+    valid_min: 0.0
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/DOXY/
+  HEADING:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Orientation (horizontal relative to magnetic north) of measurement
+      platform {heading} by compass
+    sensor: SeaExplorer
+    source: Heading
+    standard_name: platform_orientation
+    units: Degrees
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/HEADING/
+  LATITUDE:
+    _FillValue: -9999.9
+    conversion: nmea2deg
+    interpolation_methodology: ''
+    long_name: latitude of each measurement and GPS location
+    sensor: SeaExplorer
+    source: NAV_LATITUDE
+    standard_name: latitude
+    units: degree_north
+    valid_max: 90.0
+    valid_min: -90.0
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/LAT/
+  LONGITUDE:
+    _FillValue: -9999.9
+    conversion: nmea2deg
+    interpolation_methodology: ''
+    long_name: longitude of each measurement and GPS location
+    sensor: SeaExplorer
+    source: NAV_LONGITUDE
+    standard_name: longitude
+    units: degree_east
+    valid_max: 180.0
+    valid_min: -180.0
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/LON/
+  METHANE:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Concentration of methane per unit volume of the water body [dissolved
+      plus reactive particulate phase] by in-situ sensor
+    sensor: SENSOR_DISSOLVED_GAS_SENSORS_2117
+    source: METS_METHANE_SCALED
+    units: mg m-3
+    vocabulary: tbd/
+  NAV_RESOURCE:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Navigation state of SeaExplorer glider
+    sensor: SeaExplorer
+    source: NAV_RESOURCE
+    units: '1'
+  PHYCOCYANIN:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Phycocyanin concentration per unit volume of fresh or salt water.
+    sensor: SENSOR_FLUOROMETERS_0165
+    source: NANOFLU_CONCENTRATION
+    units: mg m-3
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/PHYCOCYANIN/
+  PITCH:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Orientation (pitch) of measurement platform by inclinometer
+    sensor: SeaExplorer
+    source: Pitch
+    standard_name: platform_pitch_fore_up
+    units: Degrees
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/PITCH/
+  PRES:
+    comment: ctd pressure sensor
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Pressure (spatial coordinate) exerted by the water body by profiling
+      pressure sensor and correction to read zero at sea level
+    observation_type: measured
+    positive: down
+    reference_datum: sea-surface
+    sensor: SENSOR_SALINITY_SENSOR_CTD0271
+    source: GPCTD_PRESSURE
+    standard_name: sea_water_pressure
+    units: dbar
+    valid_max: 2000.0
+    valid_min: 0.0
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/PRES/
+  ROLL:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Orientation (roll angle) of measurement platform by inclinometer
+    sensor: SeaExplorer
+    source: Roll
+    standard_name: platform_roll_starboard_down
+    units: Degrees
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/ROLL/
+  TEMP:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Temperature of the water body by CTD
+    observation_type: measured
+    sensor: SENSOR_SALINITY_SENSOR_CTD0271
+    source: GPCTD_TEMPERATURE
+    standard_name: sea_water_temperature
+    units: Degrees Celsius
+    valid_max: 42.0
+    valid_min: -5.0
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/TEMP/
+  TEMPDOXY:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: Sea temperature from oxygen sensor ITS-90 scale
+    observation_type: measured
+    sensor: SENSOR_DISSOLVED_GAS_SENSORS_DO3489
+    source: AROD_FT_TEMP
+    standard_name: sea_water_temperature
+    units: Degrees Celsius
+    valid_max: 42.0
+    valid_min: -5.0
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/TEMPDOXY/
+  TIME:
+    _FillValue: 1
+    calendar: gregorian
+    interpolation_methodology: ''
+    long_name: Time elapsed since 1970-01-01T00:00:00Z
+    sensor: SeaExplorer
+    source: time
+    standard_name: time
+    units: since 1970-01-01T00:00:00Z
+    valid_max: 4000000000
+    valid_min: 1000000000
+    vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/TIME/
+  ad2cp_beam1_cell_number1:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: glider beam 1 measure from AD2CP in cell 1
+    processing_comment: Legacy variable not yet converted to OG1
+    source: AD2CP_V1_CN1
+    units: m s-1
+  ad2cp_beam2_cell_number1:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: glider beam 2 measure from AD2CP in cell 1
+    processing_comment: Legacy variable not yet converted to OG1
+    source: AD2CP_V2_CN1
+    units: m s-1
+  ad2cp_beam3_cell_number1:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: glider beam 3 measure from AD2CP in cell 1
+    processing_comment: Legacy variable not yet converted to OG1
+    source: AD2CP_V3_CN1
+    units: m s-1
+  ad2cp_beam4_cell_number1:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: glider beam 4 measure from AD2CP in cell 1
+    processing_comment: Legacy variable not yet converted to OG1
+    source: AD2CP_V4_CN1
+    units: m s-1
+  ad2cp_pressure:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: glider pressure from AD2CP
+    processing_comment: Legacy variable not yet converted to OG1
+    source: AD2CP_PRESSURE
+    units: dbar
+  angular_cmd:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: glider angular command
+    processing_comment: Legacy variable not yet converted to OG1
+    source: AngCmd
+    units: degrees
+  angular_pos:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: glider angular position
+    processing_comment: Legacy variable not yet converted to OG1
+    source: AngPos
+    units: degrees
+  backscatter_raw:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: raw 700 nm wavelength backscatter
+    processing_comment: Legacy variable not yet converted to OG1
+    source: SEAOWL_BB_700_COUNT
+    units: counts
+  backscatter_scaled:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: 700 nm β total volume scattering coefficient at 117 degree angle
+    processing_comment: Legacy variable not yet converted to OG1
+    source: SEAOWL_BB_700_SCALED
+    units: m-1 sr-1
+  ballast_cmd:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: glider ballast command
+    processing_comment: Legacy variable not yet converted to OG1
+    source: BallastCmd
+    units: ml
+  ballast_pos:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: glider ballast position
+    processing_comment: Legacy variable not yet converted to OG1
+    source: BallastPos
+    units: ml
+  chlorophyll:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: chlorophyll
+    processing_comment: Legacy variable not yet converted to OG1
+    source: SEAOWL_CHL_SCALED
+    units: mg m-3
+  chlorophyll_raw:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: raw chlorophyll
+    processing_comment: Legacy variable not yet converted to OG1
+    source: SEAOWL_CHL_COUNT
+    units: counts
+  declination:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: declination
+    processing_comment: Legacy variable not yet converted to OG1
+    source: Declination
+    units: degrees
+  desired_heading:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: glider desired heading angle
+    processing_comment: Legacy variable not yet converted to OG1
+    source: DesiredH
+    units: degrees
+  fdom:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: fluorescent dissolved organic matter
+    processing_comment: Legacy variable not yet converted to OG1
+    source: SEAOWL_FDOM_SCALED
+    units: ppb Quinine Sulfate Equivalent
+  fdom_raw:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: raw fluorescent dissolved organic matter
+    processing_comment: Legacy variable not yet converted to OG1
+    source: SEAOWL_FDOM_COUNT
+    units: counts
+  internal_pressure:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: internal pressure
+    processing_comment: Legacy variable not yet converted to OG1
+    source: Pa
+    units: Pa
+  internal_temperature:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: internal temperature
+    processing_comment: Legacy variable not yet converted to OG1
+    source: Temperature
+    units: Celsius
+  keep_variables:
+  - AD2CP_PITCH
+  - conductivity
+  - METHANE
+  - PHYCOCYANIN
+  - TEMPDOXY
+  linear_cmd:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: glider linear command
+    processing_comment: Legacy variable not yet converted to OG1
+    source: LinCmd
+    units: cm
+  linear_pos:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: glider linear position
+    processing_comment: Legacy variable not yet converted to OG1
+    source: LinPos
+    units: cm
+  methane_raw_concentration:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: methane raw concentration
+    processing_comment: Legacy variable not yet converted to OG1
+    source: METS_METHANE_VOLT
+    units: V
+  mets_raw_temperature:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: mets sensor raw temperature
+    processing_comment: Legacy variable not yet converted to OG1
+    source: METS_TEMP_VOLT
+    units: V
+  mets_temperature:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: mets sensor temperature
+    processing_comment: Legacy variable not yet converted to OG1
+    source: METS_TEMP_SCALED
+    units: Celsius
+  oxygen_frequency:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: oxygen frequency
+    processing_comment: Legacy variable not yet converted to OG1
+    source: GPCTD_DOF
+    units: Hz
+  security_level:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: security level
+    processing_comment: Legacy variable not yet converted to OG1
+    source: SecurityLevel
+    units: None
+  timebase:
+    source: NAV_LATITUDE
+  voltage:
+    coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
+    long_name: glider voltage
+    processing_comment: Legacy variable not yet converted to OG1
+    source: Voltage
+    units: V
+qc:
+  CNDC:
+    comment: ctd pump failed. Downcast data are less badly affected.
+    value: 4
+  TEMP:
+    comment: ctd pump failed. Downcast data are less badly affected.
+    value: 4
+  oxygen_frequency:
+    comment: ctd pump failed. Downcast data are less badly affected.
+    value: 4
