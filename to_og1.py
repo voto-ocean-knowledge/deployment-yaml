@@ -35,8 +35,6 @@ def convert_devices(devices):
     for name, device in devices.items():
         if name == 'altimeter':
             continue
-        if 'NANOFLU' in device['make_model']:
-            continue
         sensor_model = sensor_model_conversion[device['make_model']]
         sensor_dict = sensors[sensor_model]
 
@@ -334,10 +332,6 @@ def convert_all_yaml():
     yaml_files.sort()
     for yml in yaml_files:
         if "OG" in str(yml):
-            continue
-        if "SEA069_M15" in str(yml):
-            _log.warning("Skip, we'll come back to this")
-            # todo deal with all the extra sensors on this one
             continue
         _log.info(yml)
         convert_to_og1(yml)

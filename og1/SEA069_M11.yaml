@@ -33,6 +33,17 @@ glider_devices:
     sensor_serial_number: '6756'
     sensor_type: fluorometers
     sensor_type_vocabulary: http://vocab.nerc.ac.uk/collection/L05/current/113/
+  SENSOR_FLUOROMETERS_D54D:
+    calibration_parameters: '{''PC_DarkCounts'': 0.07903, ''PC_SF'': 702.1}'
+    long_name: TriOS nanoFlu fluorometer series
+    sensor_calibration_date: '2021-05-20'
+    sensor_maker: TriOS Mess- und Datentechnik GmbH
+    sensor_maker_vocabulary: http://vocab.nerc.ac.uk/collection/L35/current/MAN0212/
+    sensor_model: TriOS nanoFlu fluorometer series
+    sensor_model_vocabulary: http://vocab.nerc.ac.uk/collection/L22/current/TOOL2284/
+    sensor_serial_number: D54D
+    sensor_type: fluorometers
+    sensor_type_vocabulary: http://vocab.nerc.ac.uk/collection/L05/current/113/
 metadata:
   Conventions: CF-1.10, OG-1.0, Unidata Dataset Discovery v1.0
   acknowledgement: This study used data collected and made freely available by Voice
@@ -201,7 +212,7 @@ netcdf_variables:
   PHYCOCYANIN:
     coordinates: TIME, LONGITUDE, LATITUDE, DEPTH
     long_name: Phycocyanin concentration per unit volume of fresh or salt water.
-    sensor: SENSOR_FLUOROMETERS_6756
+    sensor: SENSOR_FLUOROMETERS_D54D
     source: NANOFLU_CONCENTRATION
     units: mg m-3
     vocabulary: http://vocab.nerc.ac.uk/collection/OG1/current/PHYCOCYANIN/
