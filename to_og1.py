@@ -178,6 +178,10 @@ sensor_variables = {
         'EPSIFY01': 'MR1000G-RDL_LOG10_EPS1',
         'EPSIFY02': 'MR1000G-RDL_LOG10_EPS2',
     },
+    'Rockland Scientific MR1000G-RDL no log': {
+        'EPSIFY01': 'MR1000G-RDL_EPS1',
+        'EPSIFY02': 'MR1000G-RDL_EPS2',
+    },
     'Franatech METS': {
         'METHANE': 'METS_METHANE_SCALED',
     },
@@ -204,7 +208,7 @@ sensor_special_cases = {
     'SEA069_M15': {
         'Wetlabs FLBBCD': {f"{key}_2": val for key, val in sensor_variables['Wetlabs FLBBCD'].items()},
         'TriOS NANOFLU': {f"{key}_2": val for key, val in sensor_variables['TriOS NANOFLU'].items()}
-    }
+    },
 }
 
 def add_variables(devices, og1_devices, original_vars, platform_deployment_id):
@@ -240,6 +244,9 @@ def add_variables(devices, og1_devices, original_vars, platform_deployment_id):
         if 'flbbpc' in device_name.lower():
             if 'FLBBPC_CHL_COUNT' not in original_vars.values():
                 device_name = 'Wetlabs FLBBPC no raw'
+        if 'rockland' in device_name.lower():
+            if 'MR1000G-RDL_LOG10_EPS1' not in original_vars.values():
+                device_name = 'Rockland Scientific MR1000G-RDL no log'
         device_variables = sensor_variables[device_name]
 
         if platform_deployment_id in sensor_special_cases.keys():
