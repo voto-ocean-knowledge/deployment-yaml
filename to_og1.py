@@ -3,6 +3,7 @@ from pathlib import Path
 import logging
 import extract_old_pyglider_yaml_metadata
 _log = logging.getLogger(__name__)
+yaml.Dumper.ignore_aliases = lambda *args : True
 
 with open(Path("/data/ocean-gliders-format-vocabularies/yaml/validated_yaml/og1_sensors.yaml")) as fin:
     sensors = yaml.safe_load(fin)
@@ -83,7 +84,9 @@ sensor_variables = {
         'CNDC': 'GPCTD_CONDUCTIVITY',
         # todo this is bad because conductivity has different units here
     },
-    'Seabird Deep SUNA':{},# todo currently no nitrate in NVS OG1
+    'Seabird Deep SUNA':{
+        'NITRATE': 'SUNA_NITRATE'
+    },
     'JFE Advantech AROD_FT': {
         'DOXY': 'AROD_FT_DO',
         'TEMPDOXY': 'AROD_FT_TEMP',
@@ -179,11 +182,15 @@ sensor_variables = {
         'METHANE': 'METS_METHANE_SCALED',
     },
     'SeaOWL UV-A':{
-        'PHYCOCYANIN': 'NANOFLU_CONCENTRATION',
+        'CHLA': 'SEAOWL_CHL_SCALED',
+        'FLUOCHLA': 'SEAOWL_CHL_COUNT',
+        'CDOM': 'SEAOWL_FDOM_SCALED',
+        'FLUOCDOM': 'SEAOWL_FDOM_COUNT',
+        'BBP700': 'SEAOWL_BB_700_SCALED',
+        'RBBP700': 'SEAOWL_BB_700_COUNT',
     },
     'Seabird SBE43F': {
-        'DOXY': 'AROD_FT_DO',
-        'TEMPDOXY': 'AROD_FT_TEMP',
+        'DOXY': 'GPCTD_DOF',
     },
     'TriOS NANOFLU': {
         'PHYCOCYANIN': 'NANOFLU_CONCENTRATION'
@@ -245,7 +252,7 @@ def add_variables(devices, og1_devices, original_vars, platform_deployment_id):
             if platform_deployment_id in sensor_special_cases.keys():
                 if device_name in sensor_special_cases[platform_deployment_id].keys():
                     var_name_og1 = var_name[:-2]
-            variable_dict = og1_variables[var_name_og1]
+            variable_dict = og1_variables[var_name_og1].copy()
             variable_dict['source'] = source
             variable_dict['sensor'] = sensor
             if var_name in ['LATITUDE', 'LONGITUDE']:
@@ -341,7 +348,6 @@ def convert_to_og1(yaml_path):
 
     with open(Path("mission_yaml") / f"{platform_deployment_id}.yml") as fin:
         original_mission = yaml.safe_load(fin)
-
     for original_var_name, original_source in original_variables.items():
         if 'time' in original_var_name.lower():
             continue # let's not mess with extra datetime vars just now
