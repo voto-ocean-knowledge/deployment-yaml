@@ -193,13 +193,21 @@ sensor_variables = {
 
 }
 
-def add_variables(devices, og1_devices, original_vars):
+sensor_special_cases = {
+    'SEA069_M15': {
+        'Wetlabs FLBBCD': {f"{key}_2": val for key, val in sensor_variables['Wetlabs FLBBCD'].items()},
+        'TriOS NANOFLU': {f"{key}_2": val for key, val in sensor_variables['TriOS NANOFLU'].items()}
+    }
+}
+
+def add_variables(devices, og1_devices, original_vars, platform_deployment_id):
     variables = {}
     variables['timebase'] = {'source': 'NAV_LATITUDE'}
     keep_vars = []
     devices.pop('altimeter', None)
     devices_to_add = [device['make_model'] for device in devices.values()]
     devices_to_add.append('SeaExplorer')
+
     for device_name in devices_to_add:
         if device_name not in sensor_variables.keys():
             print("oh no", device_name)
@@ -227,8 +235,17 @@ def add_variables(devices, og1_devices, original_vars):
                 device_name = 'Wetlabs FLBBPC no raw'
         device_variables = sensor_variables[device_name]
 
+        if platform_deployment_id in sensor_special_cases.keys():
+            if device_name in sensor_special_cases[platform_deployment_id].keys():
+                device_variables = sensor_special_cases[platform_deployment_id][device_name]
+
+
         for var_name, source in device_variables.items():
-            variable_dict = og1_variables[var_name]
+            var_name_og1 = var_name
+            if platform_deployment_id in sensor_special_cases.keys():
+                if device_name in sensor_special_cases[platform_deployment_id].keys():
+                    var_name_og1 = var_name[:-2]
+            variable_dict = og1_variables[var_name_og1]
             variable_dict['source'] = source
             variable_dict['sensor'] = sensor
             if var_name in ['LATITUDE', 'LONGITUDE']:
@@ -284,7 +301,7 @@ def convert_to_og1(yaml_path):
 
     # determine variables to add and add them
     original_variables = mission_meta['variables']
-    variables = add_variables(original_devices, og1_devices, original_variables)
+    variables = add_variables(original_devices, og1_devices, original_variables, platform_deployment_id)
     out['netcdf_variables'] = variables
 
     # add pilot QC if present
@@ -311,7 +328,7 @@ def convert_to_og1(yaml_path):
                 continue
             new_qc[new_key] = val
         out['qc'] = new_qc
-    
+
     # any special exceptions etc.
     platform_mission = (platform_serial, int(deployment_number))
     match platform_mission:
